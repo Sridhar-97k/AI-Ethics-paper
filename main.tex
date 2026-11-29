@@ -1,0 +1,134 @@
+\documentclass[11pt]{article}
+\usepackage[preprint]{acl}
+\usepackage{graphicx,times}
+\usepackage{latexsym}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{microtype}
+\title{Who Gets the Next Megawatt? Data Centers, Host Communities,\\ and the Limits of Paying for the Grid}
+\author{Group 19 \\ AI Ethics for Tech Leaders \\ University of Florida}
+\begin{document}
+\maketitle
+\begin{abstract}
+A data center can pay for a substation while another user waits years for electricity, and its neighbors may learn of the project only after the deal is done. We examine AEP Ohio's data-center tariff, Dutch rules for hyperscale sites, and interviews with two software engineers who use AI professionally. The Ohio tariff turns forecasts of future demand into financial commitments and protects ratepayers from paying for abandoned upgrades. It does not decide who should receive scarce capacity, and it leaves out consent, noise, and other local harms. Dutch planning law, grid priorities, and two contested siting cases show which of our remedies can transfer. We argue for proportionate financial commitments, early disclosure, public criteria for scarce capacity, and enforceable local impact conditions.
+\end{abstract}
+
+\section{AI infrastructure and its host communities}
+
+A software engineer can see the bug an AI assistant helped fix. A resident waiting for a grid connection can see the delay to a home or business. Decisions about data centers have to put those experiences in the same frame. The people receiving the service may work thousands of miles from the substation, water supply, or land that makes it possible. Some residents benefit as users and as hosts of new investment. Others face costs for a service they barely use. Opposition is now material: community resistance blocked or delayed an estimated \$98 billion in data-center projects between March and June 2025 \citep{cr}.
+
+Data centers could use 11.8\% of US electricity in 2030 under Lawrence Berkeley National Laboratory's reference case \citep{lbl}. That national figure says little about when a particular campus will open, yet local forecasts determine which upgrades a utility starts years in advance.
+
+We follow AEP Ohio's data-center tariff through approval and implementation, then ask whether our recommendations would work in the Netherlands. Two practitioner interviews supply evidence about the benefits invoked on behalf of these facilities. We argue that developers should bear the financial risk they create by reserving grid capacity, and that allocating scarce capacity requires a separate public justification. A developer can satisfy the first obligation while a different use of the connection still has the stronger claim.
+
+\subsection{Whose gains and losses count?}
+
+A utilitarian assessment compares a project with the best feasible alternative: a smaller first phase, a different location, a later connection, or a different user of the available power. Suppose a developer will finance a new line that takes three years to build. A housing development ready to connect this year may still wait if the data center gets the existing capacity. The households' years of delay belong in the comparison alongside the years of earlier access to computing. A financial contribution can fund construction, but its amount says little about the relative value of those years. Benefits need the same care. A small daily time saving across many users can matter, but if capacity elsewhere could serve the same work, crediting one site with the application's full value overstates what the siting decision achieves.
+
+A deontological account asks what decision-makers owe the people whose interests they put at risk. Residents can reasonably expect truthful information about foreseeable burdens and a chance to challenge a consequential assumption before approval. A hearing held after the developer has secured land, financing, and a service commitment gives residents time to speak while leaving officials little room to act. Applicants also deserve intelligible criteria.
+
+Energy justice joins the distribution of burdens, the fairness of the decision process, and recognition of people institutions may overlook \citep{jenkins}. California research found that smaller, groundwater-dependent water systems have fewer options during drought and that imported water can shift risks beyond a site's vicinity \citep{water}. People outside a municipal boundary may therefore have a material stake in a permit.
+
+\section{What practitioners see from the application side}
+
+Sujan Pasumarti is a Software Engineer at Enphase Energy (email \textit{[pending]}). Sushrith Arkal is a Founding Engineer at Atomicwork (email \textit{[pending]}). Their answers describe personal judgments; Arkal distinguished his views from Atomicwork's position.
+
+\subsection{What an efficiency gain buys}
+
+Pasumarti estimates that almost half his work involves AI tools, which he describes as nearly essential for coding and debugging. Drafting documentation is a convenience with a ready alternative. Arkal uses AI for feature development, debugging, and production incident triage. For him, a shorter development cycle changes which problems a team takes on. It enables \textquotedblleft fixes and tasks that otherwise would have been abandoned\textquotedblright. Counting minutes saved would miss improvements users receive only because someone can now justify the work.
+
+Pasumarti would limit use for tasks that gain little from AI, while Arkal describes competitive pressure to ship first. A developer can drop AI for routine writing more easily than a firm can give it up during an outage, so a policy treating all requests as equally discretionary would miss that distinction.
+
+\subsection{Who can act on environmental information?}
+
+Asked where the data centers behind his tools were located, Pasumarti answered, \textquotedblleft I don't really know the exact locations of the data centers behind the AI tools I use.\textquotedblright{} Even at a renewable-energy company, he receives no information about those tools' energy, carbon, or water footprint. His concern for communities facing water shortages sits alongside an inability to compare providers or sites. He assigns primary responsibility to operators and sees roles for government oversight and provider disclosure.
+
+Arkal places more weight on future efficiency. He acknowledges the difficulty of justifying current resource use, expects optimization to improve that balance, and sees binding regulation as necessary. He also says environmental optimization is hard to prioritize while a startup is trying to survive. A host community could face a connection delay today even if each computation takes less energy five years from now.
+
+Both interviews agree with our premise that AI delivers real benefits, and both confirm a gap we had underweighted: the people who use AI cannot see, and so cannot act on, its local costs. Neither establishes how many megawatts an application needs. Operators can document requested capacity, utilities can compare it with network constraints, and application teams can say which services are time-sensitive. Giving all three the same reporting obligation would place avoidable work on small teams.
+
+\section{The AEP Ohio data-center tariff}
+
+Our verdict is that Schedule DCT helps ratepayers but is not enough for host communities. It makes developers bear the financial risk of the capacity they reserve, so households are less likely to pay for upgrades a speculative project abandons. But paying for the grid is different from deciding who should get the next megawatt, and the tariff does not address the second question. It also leaves out what residents experience most directly: whether they knew a facility was coming, and the noise and pollution they live with once it opens. We assess it against three criteria: operational workflows, innovation, and ethical accountability.
+
+\subsection{How the tariff changes a service request}
+
+AEP Ohio asked its regulator in 2024 to establish special tariffs for data centers. The Public Utilities Commission of Ohio (PUCO) approved a modified settlement in July 2025 and directed the utility to lift its moratorium on new data-center connections in central Ohio \citep{order}. We assess the adopted \emph{Schedule DCT}. A developer must give AEP Ohio a site, evidence of control over it, a load ramp schedule, and an estimate of eventual demand, then pay for a load study \citep{process}. The schedule covers data-center demand above 25 MW. New contracts run for the ramp period plus eight years, so a four-year ramp yields a twelve-year term, with collateral requirements and exit conditions \citep[sheets 223-2, 223-5--223-7]{tariff}.
+
+\subsection{What the minimum measures}
+
+A utility must be ready to supply the highest demand it has agreed to serve. Capacity measures how much power the grid can supply at once, in megawatts (MW); energy measures use over time, in megawatt-hours. Consider a customer with 50 MW of contract capacity past the ramp period. Its contract-based minimum is 15 MW plus 85\% of the 25 MW above the threshold, or 36.25 MW. A second calculation takes 85\% of the highest billing demand in the previous eleven months. If that was 48 MW, the floor is 40.8 MW, and the higher floor applies. A month with a 30 MW peak is still billed at 40.8 MW \citep[sheet 223-4]{tariff}. The operator saves on energy when it runs fewer servers but cannot reduce the capacity charge by briefly using less.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.85\columnwidth]{Billing.pdf}
+\caption{Illustrative 50 MW contract after ramp-up, with prior billing demand fixed at 48 MW. At a measured peak of 30 MW the billing demand is 40.8 MW \citep[sheet 223-4]{tariff}.}
+\end{figure}
+
+\subsection{Workflows and innovation}
+
+For utilities and developers, the tariff improves the operational workflow. A developer enters a defined sequence of site evidence, paid study, and binding contract instead of an open-ended queue. AEP Ohio reported that roughly 30 GW of initial interest became 5.6 GW of binding commitments by February 2026 (Figure~\ref{fig:capacity}) and reads the decline as speculative requests being screened out \citep{contracts}. That is a self-interested source, and a developer could also withdraw because the connection would come too late or its lender declined to back the guarantee. Both produce the same step in the graph.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.85\columnwidth]{Ohio_Capacity.pdf}
+\caption{Capacity requested, studied, and committed under the tariff, in gigawatts of planned capacity. Actual use and household bill savings would require separate measurement \citep{contracts}.}
+\label{fig:capacity}
+\end{figure}
+
+Consider two operators with equally credible plans. One has cash to guarantee years of payments while it signs tenants. The other needs signed tenants before its lender will back the guarantee. If only the first connects, its signature tells the utility it can pay, not which project would have served the community better. Repeated across projects, this selection favors established operators. That is the innovation cost. A startup like Arkal's does not sign Schedule DCT contracts. It depends on the providers that can, and fewer providers means fewer options on price, location, and disclosure. The Ohio Manufacturers' Association Energy Group has appealed the order, arguing that PUCO did not show data centers pose risks distinct from other large customers \citep{brief}. Comparable risks deserve comparable scrutiny.
+
+\subsection{Accountability: what the tariff cannot see}
+
+The tariff makes developers accountable to the utility, not to the people beside the facility. Its process begins only after a developer controls a site \citep{process}, when land deals and local incentives may already be settled. PUCO held a single public hearing, in Columbus in January 2025, on the tariff's terms \citep{pucorelease}. Residents had no forum under the tariff to learn which facility was coming or how much capacity it requested.
+
+Consent is often missing before the tariff applies. University of Mary Washington researchers found nondisclosure agreements with local officials in 25 of 31 Virginia localities with existing or proposed data centers, often keeping residents from learning a facility was proposed at all \citep{cr}. In Louisiana, residents learned of a deal only when it was nearly complete \citep{npr}. Near New Albany, Ohio, landowners negotiated sales under agreements barring them from discussing prices, and property records listed subsidiaries rather than the buyers \citep{prospect}. A resident cannot meaningfully consent to a burden whose size and source are hidden. Paying for the connection does not meet the deontological duty of truthful information before approval.
+
+The tariff also prices only electricity. Cooling systems and backup generators produce continuous high- and low-frequency noise that a standard decibel meter captures poorly, which makes local ordinances hard to enforce \citep{eesi}. Generators also emit pollutants linked to respiratory and heart disease \citep{cr}. In central Ohio, Jerome Township adopted a nine-month moratorium on new data centers after residents near existing facilities described a constant ``industrial buzz'' \citep{jerome}, and a New Albany resident described noise that keeps her awake at night \citep{prospect}.
+
+The WHO treats environmental noise as a leading risk to physical and mental health, with sleep disturbance, annoyance, and cardiovascular effects among the outcomes reviewed \citep{who}. Evidence for direct effects on mental health is weaker: a review prepared for those guidelines rated most studies of noise and depression or anxiety as very low quality \citep{clark}, and no long-term study has yet linked data-center noise specifically to health outcomes \citep{burgess}. We therefore make a narrower claim. Chronic sleep disruption and stress are plausible, reported harms that existing noise research takes seriously, and the lack of data-center studies is a reason to measure them, not to assume they are negligible. These burdens fall on a few neighbors, while the benefits spread across users who, like Pasumarti, may not know where their tools run.
+
+\subsection{Recommendations}
+
+We keep the tariff's core principle and add what it lacks:
+\begin{enumerate}\itemsep0pt
+\item \textbf{Proportionate commitments.} Retain minimum demand and collateral, publish the basis for their size, and phase guarantees with the utility's actual investment.
+\item \textbf{Withdrawal monitoring.} Record the stage and reason for each withdrawal, and compare forecast with actual peak demand.
+\item \textbf{Early disclosure.} Before a load study becomes binding, publish the requested capacity, general location, and developer identity.
+\item \textbf{Public criteria for scarce capacity.} Where a connection is constrained, explain which competing local uses were considered and why the data center received priority.
+\item \textbf{Local impact conditions.} Require noise monitoring that captures low-frequency sound, limits on generator testing near homes, and a complaint process with a named responsible party.
+\end{enumerate}
+The first two improve the tariff on its own terms. The last three give host communities information and a voice while alternatives remain open.
+
+\section{Would these recommendations work in the Netherlands?}
+
+\subsection{The Dutch legal framework}
+
+The Netherlands regulates data centers through spatial planning rather than tariffs. A national decree effective in January 2024 amended the \emph{Besluit kwaliteit leefomgeving} to bar new hyperscale data centers, defined as more than ten hectares of floor area \emph{and} a connection of at least 70 MW, across most of the country. Only mapped areas at Eemshaven and Agriport A7 in Hollands Kroon are exempt \citep{decree}. For grid capacity, the Authority for Consumers and Markets (ACM) sets priorities in congested areas. After a court required better justification, its revised framework favors projects that relieve congestion, security functions such as hospitals, and basic needs such as housing and education \citep{acm}. For individual projects, the Environment and Planning Act requires a permit applicant to state whether and how it involved the surrounding community, but does not oblige it to do so. A municipal council can make participation mandatory only for activities outside the existing plan \citep{iplo}. Large projects also undergo environmental impact assessment. For Microsoft's planned six additional data centers at Agriport, with 120 to 150 backup generators, the national assessment commission advised a thorough study of energy, water, noise, landscape, and nature effects \citep{mer}.
+
+\subsection{Testing the five recommendations}
+
+\textbf{Proportionate commitments and withdrawal monitoring} transfer with adjustment. A Dutch system operator could seek staged forecasts and guarantees reflecting the exposure that would remain if a project withdrew. ACM would have to confirm a legal basis within regulated access terms. Inside the two exempt areas, these tools would help an operator judge how seriously to take a request. Outside them, an offer to pay changes nothing, because the planning rule excludes the site regardless of money. The decree already separates the financial question from the siting question, which Ohio's tariff conflates.
+
+\textbf{Public criteria for scarce capacity} already exist. ACM's framework is exactly the published justification we found missing in Ohio, and it was strengthened by judicial review \citep{acm}. Here the transfer runs the other way: Ohio could learn from the Netherlands. A municipality may find a site suitable while the grid operator has public reasons to give a housing or hospital project priority.
+
+\textbf{Early disclosure} would fill a real gap. The national map tells residents \emph{where} hyperscale facilities may go, but not \emph{when} a specific project is being negotiated. In Zeewolde, the council negotiated Meta's 166-hectare campus in confidence, and according to a residents' association, residents had six weeks to respond to thousands of pages once the plan became public \citep{costar}. In Hollands Kroon, an independent Berenschot review concluded that the municipality fell short in informing residents and should have involved them earlier \citep{berenschot}. Because applicant participation is only voluntary for in-plan activities \citep{iplo}, a disclosure duty tied to the grid application would add something Dutch law currently lacks.
+
+\textbf{Local impact conditions} fit well. Environmental impact assessment already requires a noise study before approval \citep{mer}. Our recommendation would add explicit measurement of low-frequency sound and ongoing monitoring after opening, which an up-front assessment does not guarantee.
+
+\subsection{Civic norms and public trust}
+
+Dutch institutions offer residents more formal channels than Ohio's tariff, and Zeewolde shows them working. The council approved Meta's zoning change in December 2021, but opponents won the March 2022 municipal election and Meta paused the project \citep{nltimes22}. The Council of State later annulled the zoning plan, so the project cannot be revived \citep{nltimes23}. The national decree's consultation also changed outcomes: Het Hogeland's boundary was adjusted after local input, and water authorities' concerns were answered in the explanatory text \citep[secs.~6.1--6.2]{decree}.
+
+Formal channels do not guarantee trust, however. Both Zeewolde and Hollands Kroon show residents losing confidence when they learned of decisions late, even in a system with elections, courts, and consultation. Concentrating hyperscale sites in two regions can also place repeated burdens on the same communities, and restrictive siting may displace projects abroad to grids with fewer safeguards \citep{parliament}. Our recommendations would work best in the Netherlands not as a new system but as additions to existing procedures: disclosure linked to grid applications, and noise monitoring linked to permits.
+
+\section{Retrospective and conclusion}
+
+Our submitted abstract described the local costs of computing more confidently than it identified who could address them. Calculating billing demand under the Ohio tariff showed that electricity consumed, capacity requested, demand used for billing, and a household bill answer four different questions.
+
+We also began by treating a fair price as fair treatment. If developers paid for their grid upgrades, we assumed the ethical problem was mostly solved. Researching consent and noise showed that a community can be fully protected on its electricity bill and still be left uninformed, unconsulted, and kept awake at night. We also learned to state health claims at the strength the evidence supports.
+
+The interviews changed how we treat benefits. Arkal identified a present benefit when a team fixes a defect it would otherwise have left alone. Pasumarti showed why an engineer can value AI, care about water scarcity, and still have no power over where his tools run. Over the semester, our understanding of technical ethics shifted from asking whether a technology is good or harmful to asking who decides, who knows, and who can still change the outcome. We support Ohio's demand commitments where the regulator can show the risk they address. The public justification still owed, in Ohio and in the Netherlands, is an account of who else could use the capacity, what the facility will cost its neighbors, and how their evidence affected the decision.
+
+\bibliography{references}
+\end{document}
